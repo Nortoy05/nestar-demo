@@ -1,6 +1,11 @@
 @import "variables.scss";
 @import "reset.scss";
 
+/** Disables the browser's automatic dark mode **/
+:root {
+  color-scheme: only light;
+}
+
 /** VERSION: PC **/
 #pc-wrap {
   width: 100%;

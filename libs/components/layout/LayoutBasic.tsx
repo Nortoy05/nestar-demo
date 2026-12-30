@@ -1,6 +1,6 @@
 import { Stack } from "@mui/material";
 import Head from "next/head";
-import Top from "@/libs/Top";
+import Top from "@/libs/components/Top";
 import Footer from "../Footer";
 
 const withLayoutBasic = (Component: any) => {
