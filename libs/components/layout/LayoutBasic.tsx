@@ -1,10 +1,16 @@
-import { Stack } from "@mui/material";
+ import { Stack } from "@mui/material";
 import Head from "next/head";
+import { useRouter } from "next/router";
 import Top from "@/libs/components/Top";
 import Footer from "../Footer";
 
 const withLayoutBasic = (Component: any) => {
   return (props: any) => {
+    const router = useRouter();
+    const title = router.pathname.startsWith("/property")
+      ? "Property Search"
+      : "Search";
+
     return (
       <>
         <Head>
@@ -23,7 +29,7 @@ const withLayoutBasic = (Component: any) => {
             }}
           >
             <Stack className={"container"}>
-              <strong>Search</strong>
+              <strong>{title}</strong>
               <span>We are glad to see you again!</span>
             </Stack>
           </Stack>
