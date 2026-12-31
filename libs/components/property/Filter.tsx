@@ -33,10 +33,7 @@ const emptyFilter = {
 };
 
 const Filter = () => {
-  const [filter, setFilter] = useState({
-    ...emptyFilter,
-    checked: ["BUSAN", "VILLA", "Rent"],
-  });
+  const [filter, setFilter] = useState(emptyFilter);
 
   const change = (input: Partial<typeof emptyFilter>) => {
     setFilter((prev) => ({ ...prev, ...input }));
