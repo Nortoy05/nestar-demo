@@ -7,13 +7,20 @@ import withLayoutBasic from "../../libs/components/layout/LayoutBasic";
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 import Filter from "@/libs/components/property/Filter";
 import { GET_PROPERTIES } from "../../apollo/user/query";
+import {
+  GetPropertiesData,
+  GetPropertiesVariables,
+} from "../../libs/types/property";
 
 const LIMIT = 6;
 
 const PropertyList: NextPage = () => {
   const [page, setPage] = useState<number>(1);
 
-  const { data, previousData, loading, error } = useQuery(GET_PROPERTIES, {
+  const { data, previousData, loading, error } = useQuery<
+    GetPropertiesData,
+    GetPropertiesVariables
+  >(GET_PROPERTIES, {
     variables: {
       input: {
         page,

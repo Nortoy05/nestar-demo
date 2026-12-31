@@ -1,20 +1,16 @@
-import { gql, TypedDocumentNode } from "@apollo/client";
-import {
-  GetPropertiesData,
-  GetPropertiesVariables,
-} from "../../libs/types/property";
+import { gql } from "@apollo/client";
 
-/** PROPERTY **/
+/**************************
+ *        PROPERTY        *
+ *************************/
 
-export const GET_PROPERTIES: TypedDocumentNode<
-  GetPropertiesData,
-  GetPropertiesVariables
-> = gql`
+export const GET_PROPERTIES = gql`
   query GetProperties($input: PropertiesInquiry!) {
     getProperties(input: $input) {
       list {
         _id
         propertyType
+        propertyStatus
         propertyLocation
         propertyAddress
         propertyTitle
@@ -24,10 +20,44 @@ export const GET_PROPERTIES: TypedDocumentNode<
         propertyRooms
         propertyViews
         propertyLikes
+        propertyComments
         propertyRank
         propertyImages
+        propertyDesc
         propertyBarter
         propertyRent
+        memberId
+        soldAt
+        deletedAt
+        constructedAt
+        createdAt
+        updatedAt
+        memberData {
+          _id
+          memberType
+          memberStatus
+          memberAuthType
+          memberPhone
+          memberNick
+          memberFullName
+          memberImage
+          memberAddress
+          memberDesc
+          memberProperties
+          memberArticles
+          memberFollowers
+          memberFollowings
+          memberPoints
+          memberLikes
+          memberViews
+          memberComments
+          memberRank
+          memberWarnings
+          memberBlocks
+          deletedAt
+          createdAt
+          updatedAt
+        }
       }
       metaCounter {
         total
@@ -35,3 +65,5 @@ export const GET_PROPERTIES: TypedDocumentNode<
     }
   }
 `;
+
+/** ARTICLE **/

@@ -13,7 +13,7 @@ export default function App({ Component, pageProps }: AppProps) {
   // @ts-ignore
   const [theme, setTheme] = useState(createTheme(light));
 
-  // Socket.io, Redux, Mui...
+  // Socket.io, Redux, Mui, Apollo Client...
 
   return (
     <ApolloProvider client={apolloClient}>
@@ -24,3 +24,4 @@ export default function App({ Component, pageProps }: AppProps) {
     </ApolloProvider>
   );
 }
+ 
