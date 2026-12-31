@@ -1,20 +1,25 @@
 import React from "react";
 import Link from "next/link";
-import { Stack, Typography, Box } from "@mui/material";
-import IconButton from "@mui/material/IconButton";
+import { Box, IconButton, Stack, Typography } from "@mui/material";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
 import { API_URL, topPropertyRank } from "../../config";
 import { Property } from "../../types/property";
 
 const PropertyCard = ({ property }: { property: Property }) => {
-  const detailLink = {
-    pathname: "/property/detail",
-    query: { id: property._id },
-  };
-  const imagePath = property.propertyImages[0]
-    ? `${API_URL}/${property.propertyImages[0]}`
-    : "/img/banner/header1.svg";
+  const [image] = property.propertyImages;
+  const imagePath = image ? `${API_URL}/${image}` : "/img/banner/header1.svg";
+  const detailLink = `/property/detail?id=${property._id}`;
+
+  const options = [
+    { icon: "bed", text: `${property.propertyBeds} bed` },
+    { icon: "room", text: `${property.propertyRooms} room` },
+    { icon: "expand", text: `${property.propertySquare} m2` },
+  ];
+  const dealTypes = [
+    { name: "Rent", available: property.propertyRent },
+    { name: "Barter", available: property.propertyBarter },
+  ];
 
   return (
     <Stack className={"card-config"}>
@@ -32,6 +37,7 @@ const PropertyCard = ({ property }: { property: Property }) => {
           <Typography>${property.propertyPrice.toLocaleString("en-US")}</Typography>
         </Box>
       </Stack>
+
       <Stack className={"bottom"}>
         <Stack className={"name-address"}>
           <Stack className={"name"}>
@@ -45,45 +51,38 @@ const PropertyCard = ({ property }: { property: Property }) => {
             </Typography>
           </Stack>
         </Stack>
+
         <Stack className={"options"}>
-          <Stack className={"option"}>
-            <img src="/img/icons/bed.svg" alt="" />
-            <Typography>{property.propertyBeds} bed</Typography>
-          </Stack>
-          <Stack className={"option"}>
-            <img src="/img/icons/room.svg" alt="" />{" "}
-            <Typography>{property.propertyRooms} room</Typography>
-          </Stack>
-          <Stack className="option">
-            <img src="/img/icons/expand.svg" alt="" />{" "}
-            <Typography>{property.propertySquare} m2</Typography>
-          </Stack>
+          {options.map(({ icon, text }) => (
+            <Stack className={"option"} key={icon}>
+              <img src={`/img/icons/${icon}.svg`} alt="" />
+              <Typography>{text}</Typography>
+            </Stack>
+          ))}
         </Stack>
-        <Stack className="divider"></Stack>
-        <Stack className="type-buttons">
-          <Stack className="type">
-            <Typography
-              className={property.propertyRent ? "" : "disabled-type"}
-              sx={{ fontWeight: 500, fontSize: "13px" }}
-            >
-              Rent
-            </Typography>
-            <Typography
-              className={property.propertyBarter ? "" : "disabled-type"}
-              sx={{ fontWeight: 500, fontSize: "13px" }}
-            >
-              Barter
-            </Typography>
+        <Stack className={"divider"} />
+
+        <Stack className={"type-buttons"}>
+          <Stack className={"type"}>
+            {dealTypes.map(({ name, available }) => (
+              <Typography
+                key={name}
+                className={available ? "" : "disabled-type"}
+                sx={{ fontWeight: 500, fontSize: "13px" }}
+              >
+                {name}
+              </Typography>
+            ))}
           </Stack>
-          <Stack className="buttons">
-            <IconButton color={"default"}>
+          <Stack className={"buttons"}>
+            <IconButton>
               <RemoveRedEyeIcon />
             </IconButton>
-            <Typography className="view-cnt">{property.propertyViews}</Typography>
-            <IconButton color={"default"}>
+            <Typography className={"view-cnt"}>{property.propertyViews}</Typography>
+            <IconButton>
               <FavoriteIcon color="primary" />
             </IconButton>
-            <Typography className="view-cnt">{property.propertyLikes}</Typography>
+            <Typography className={"view-cnt"}>{property.propertyLikes}</Typography>
           </Stack>
         </Stack>
       </Stack>
