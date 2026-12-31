@@ -3,10 +3,12 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 import Top from "@/libs/components/Top";
 import Footer from "../Footer";
+import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 
 const withLayoutBasic = (Component: any) => {
   return (props: any) => {
     const router = useRouter();
+    const device = useDeviceDetect();
     const title = router.pathname.startsWith("/property")
       ? "Property Search"
       : "Search";
@@ -16,7 +18,7 @@ const withLayoutBasic = (Component: any) => {
         <Head>
           <title>Nestar</title>
         </Head>
-        <Stack id="pc-wrap">
+        <Stack id={device === "mobile" ? "mobile-wrap" : "pc-wrap"}>
           <Stack id={"top"}>
             <Top />
           </Stack>

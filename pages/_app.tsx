@@ -5,6 +5,7 @@ import { light } from "../scss/MaterialTheme";
 import { useState } from "react";
 import "../scss/MaterialTheme/app.scss";
 import "../scss/MaterialTheme/pc/main.scss";
+import "../scss/MaterialTheme/mobile/main.scss";
 
 export default function App({ Component, pageProps }: AppProps) {
   // @ts-ignore
