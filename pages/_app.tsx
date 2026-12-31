@@ -1,7 +1,9 @@
 import type { AppProps } from "next/app";
+import { ApolloProvider } from "@apollo/client";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import { CssBaseline } from "@mui/material";
 import { light } from "../scss/MaterialTheme";
+import apolloClient from "../apollo/client";
 import { useState } from "react";
 import "../scss/MaterialTheme/app.scss";
 import "../scss/MaterialTheme/pc/main.scss";
@@ -14,9 +16,11 @@ export default function App({ Component, pageProps }: AppProps) {
   // Socket.io, Redux, Mui...
 
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <Component {...pageProps} />
-    </ThemeProvider>
+    <ApolloProvider client={apolloClient}>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <Component {...pageProps} />
+      </ThemeProvider>
+    </ApolloProvider>
   );
 }
